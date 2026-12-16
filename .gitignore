@@ -3,3 +3,4 @@ build/
 *.txt.user
 contacts.txt
 *.tmp
+phonebook.ini

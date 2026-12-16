@@ -52,3 +52,33 @@ ctest --test-dir build --output-on-failure
 - Телефоны хранятся в виде `+7XXXXXXXXXX`.
 - В домене email разрешены точки.
 - Поиск без учёта регистра, заполненные поля объединяются по «И».
+
+## Task 2: Qt и PostgreSQL
+
+Подготовка (Ubuntu / WSL):
+
+```bash
+sudo apt update
+sudo apt install cmake g++ qt6-base-dev libqt6sql6-psql qt6-translations-l10n postgresql
+sudo service postgresql start
+sudo -u postgres psql -c "CREATE USER phonebook WITH PASSWORD 'phonebook';"
+sudo -u postgres createdb -O phonebook phonebook
+```
+
+Сборка и запуск:
+
+```bash
+cp phonebook.ini.example phonebook.ini
+cmake -S . -B build
+cmake --build build
+./build/phonebook_gui          # или ./build/phonebook_gui путь/к/настройкам.ini
+PHONEBOOK_TEST_DB=1 ctest --test-dir build --output-on-failure
+```
+
+**Выбор хранилища:** `type=file` или `type=postgres` в `phonebook.ini`.
+Если файла настроек нет, используется `contacts.txt`.
+
+**База:** таблицы `contacts` и `phones` (один ко многим, `ON DELETE CASCADE`),
+создаются при первом запуске. Запросы параметризованы, запись идёт в транзакции.
+
+Консольная версия `phonebook` по-прежнему работает с файлом и не требует Qt.
