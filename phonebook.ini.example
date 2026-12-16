@@ -1,0 +1,13 @@
+[storage]
+; file или postgres
+type=postgres
+
+[file]
+path=contacts.txt
+
+[database]
+host=localhost
+port=5432
+name=phonebook
+user=phonebook
+password=phonebook
